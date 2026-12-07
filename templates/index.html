@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rota Econômica</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+<header><div class="container"><h1>Rota Econômica</h1><p>Consulte preços e planeje seu abastecimento.</p></div></header>
+<main class="container">
+    <p class="aviso">Projeto de estudo. Os postos e preços abaixo são fictícios, não são dados em tempo real.</p>
+    <section>
+        <h2>Consultar combustível</h2>
+        <form id="consulta">
+            <label for="pergunta">O que você quer saber?</label>
+            <div class="busca"><input id="pergunta" placeholder="Gasolina mais barata em Fortaleza" required><button>Pesquisar</button></div>
+        </form>
+        <div class="exemplos">
+            <button type="button" class="exemplo">Gasolina mais barata em Fortaleza</button>
+            <button type="button" class="exemplo">Preço médio do etanol em Caucaia</button>
+            <button type="button" class="exemplo">Comparar gasolina e etanol em Maracanaú</button>
+        </div>
+        <p id="mensagem" role="status"></p>
+        <div class="tabela"><table id="resultado" hidden><thead></thead><tbody></tbody></table></div>
+        <details id="detalhes" hidden><summary>Ver consulta SQL</summary><pre id="sql"></pre></details>
+    </section>
+    <section>
+        <h2>Quanto vou gastar na viagem?</h2>
+        <form id="viagem">
+            <div class="campos">
+                <label>Distância total (km)<input id="distancia" type="number" min="0.01" step="any" required placeholder="200"></label>
+                <label>Consumo do carro (km/L)<input id="consumo" type="number" min="0.01" step="any" required placeholder="12"></label>
+                <label>Preço por litro (R$)<input id="preco" type="number" min="0.01" step="any" required placeholder="6.00"></label>
+            </div>
+            <button>Calcular</button>
+        </form>
+        <p id="gasto" role="status"></p>
+    </section>
+</main>
+<footer class="container">Rota Econômica · Projeto de Python e SQL</footer>
+</body>
+</html>
